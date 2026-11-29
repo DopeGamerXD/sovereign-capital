@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Sovereign Capital — Private Media House & Intelligence Network</title>
   <meta name="description" content="An elite private media house and intelligence network for ambitious founders, operators, and wealth builders.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,18 +10,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0d11;
-      --surface: #12161f;
-      --surface-elevated: #181d28;
+      --bg: #090b0e;
+      --surface: #11141c;
+      --surface-elevated: #171b26;
       --border: rgba(255, 255, 255, 0.08);
-      --border-focus: #10b981;
+      --border-light: rgba(255, 255, 255, 0.14);
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.2);
+      --gold: #f59e0b;
       --text-main: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
-      --emerald: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.18);
-      --gold: #f59e0b;
-      --gold-glow: rgba(245, 158, 11, 0.15);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,30 +28,32 @@
     body {
       background-color: var(--bg);
       color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.6;
       overflow-x: hidden;
+      width: 100%;
       background-image: 
-        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
-        radial-gradient(circle at 100% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 50%);
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 70%),
+        radial-gradient(circle at 100% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 60%);
     }
 
-    /* Container */
     .container {
-      max-width: 1160px;
+      width: 100%;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 1.5rem;
+      padding: 0 1.25rem;
     }
 
     /* Navbar */
     nav {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(11, 13, 17, 0.85);
-      backdrop-filter: blur(16px);
+      z-index: 1000;
+      background: rgba(9, 11, 14, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 0;
+      padding: 0.85rem 0;
     }
     .nav-inner {
       display: flex;
@@ -62,33 +63,33 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.6rem;
       text-decoration: none;
       color: #fff;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: -0.5px;
+      font-size: 1.1rem;
+      letter-spacing: -0.3px;
     }
     .logo-badge {
       background: linear-gradient(135deg, var(--emerald), #059669);
       color: #fff;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 800;
       padding: 0.25rem 0.5rem;
       border-radius: 6px;
-      box-shadow: 0 0 16px var(--emerald-glow);
+      box-shadow: 0 0 14px var(--emerald-glow);
     }
     .nav-links {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.25rem;
       align-items: center;
     }
     .nav-links a {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 0.85rem;
+      font-weight: 600;
       transition: color 0.2s;
     }
     .nav-links a:hover { color: #fff; }
@@ -96,186 +97,240 @@
       background: var(--surface-elevated);
       color: #fff !important;
       border: 1px solid var(--border);
-      padding: 0.5rem 1rem;
+      padding: 0.45rem 0.85rem;
       border-radius: 8px;
-      font-weight: 600 !important;
-      transition: all 0.2s;
     }
-    .btn-nav:hover {
-      border-color: var(--emerald);
-      box-shadow: 0 0 15px var(--emerald-glow);
+
+    /* Mobile hamburger toggle */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 0.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #0f1218;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1.25rem;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+      }
+      .nav-links.active { display: flex; }
+      .nav-links a { font-size: 1rem; width: 100%; }
+      .btn-nav { text-align: center; }
     }
 
     /* Hero */
     .hero {
-      padding: 6rem 0 4rem;
+      padding: 4rem 0 3rem;
       text-align: center;
+    }
+    @media (max-width: 768px) {
+      .hero { padding: 2.75rem 0 2rem; }
     }
     .badge-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 0.35rem 0.9rem;
+      gap: 0.45rem;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 0.35rem 0.85rem;
       border-radius: 100px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       color: var(--emerald);
-      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      max-width: 90%;
     }
     .pulse-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      flex-shrink: 0;
     }
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-size: clamp(2rem, 7vw, 3.8rem);
       font-weight: 700;
       line-height: 1.15;
-      letter-spacing: -1.5px;
-      margin-bottom: 1.25rem;
-      max-width: 900px;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      max-width: 850px;
       margin-left: auto;
       margin-right: auto;
     }
     h1 span {
-      background: linear-gradient(135deg, #fff 50%, var(--emerald) 100%);
+      background: linear-gradient(135deg, #ffffff 40%, var(--emerald) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero p {
-      font-size: 1.15rem;
+      font-size: clamp(0.95rem, 3.5vw, 1.15rem);
       color: var(--text-secondary);
-      max-width: 650px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.7;
+      max-width: 620px;
+      margin: 0 auto 2rem;
+      line-height: 1.65;
     }
     .hero-cta {
       display: flex;
-      gap: 1rem;
+      gap: 0.85rem;
       justify-content: center;
       flex-wrap: wrap;
     }
     .btn-primary {
       background: var(--emerald);
-      color: #0b0d11;
-      padding: 0.85rem 1.75rem;
+      color: #090b0e !important;
+      padding: 0.85rem 1.6rem;
       border-radius: 10px;
       font-weight: 700;
+      font-size: 0.95rem;
       text-decoration: none;
       box-shadow: 0 4px 20px var(--emerald-glow);
       transition: all 0.2s;
       border: none;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: auto;
     }
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 8px 30px rgba(16, 185, 129, 0.4);
     }
     .btn-secondary {
       background: var(--surface);
-      color: #fff;
-      padding: 0.85rem 1.75rem;
+      color: #fff !important;
+      padding: 0.85rem 1.6rem;
       border-radius: 10px;
       font-weight: 600;
+      font-size: 0.95rem;
       text-decoration: none;
       border: 1px solid var(--border);
       transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: auto;
     }
-    .btn-secondary:hover {
-      border-color: rgba(255, 255, 255, 0.2);
-      background: var(--surface-elevated);
+    @media (max-width: 480px) {
+      .hero-cta { flex-direction: column; width: 100%; }
+      .btn-primary, .btn-secondary { width: 100%; }
     }
 
     /* Stats Bar */
     .stats-bar {
-      margin: 3.5rem 0 5rem;
+      margin: 3rem 0 4.5rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.75rem 2rem;
+      border-radius: 14px;
+      padding: 1.5rem 1rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem 1rem;
       text-align: center;
+    }
+    @media (min-width: 768px) {
+      .stats-bar {
+        grid-template-columns: repeat(4, 1fr);
+        padding: 1.75rem 2rem;
+      }
     }
     .stat-val {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
       font-weight: 700;
       color: #fff;
     }
     .stat-lbl {
-      font-size: 0.85rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-top: 0.25rem;
+      letter-spacing: 0.5px;
+      margin-top: 0.2rem;
     }
 
-    /* Section Header */
+    /* Section Headers */
     .section-head {
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
       text-align: center;
     }
     .section-head h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.2rem;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
       font-weight: 700;
       letter-spacing: -0.5px;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
     .section-head p {
       color: var(--text-secondary);
-      font-size: 1rem;
+      font-size: 0.95rem;
+      max-width: 550px;
+      margin: 0 auto;
     }
 
     /* Video Showcase */
     .showcase-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 6rem;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 5rem;
+    }
+    @media (min-width: 640px) {
+      .showcase-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .showcase-grid { grid-template-columns: repeat(3, 1fr); }
     }
     .video-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
-      transition: all 0.25s;
       display: flex;
       flex-direction: column;
+      transition: all 0.25s;
     }
     .video-card:hover {
       border-color: rgba(16, 185, 129, 0.4);
-      transform: translateY(-4px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      transform: translateY(-3px);
     }
     .video-preview-box {
       width: 100%;
-      height: 220px;
-      background: #06080b;
-      position: relative;
+      height: 180px;
+      background: #080b0f;
       display: flex;
       align-items: center;
       justify-content: center;
-      background-size: cover;
-      background-position: center;
     }
     .play-btn {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: rgba(16, 185, 129, 0.9);
+      background: var(--emerald);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #0b0d11;
-      font-size: 1.2rem;
+      color: #090b0e;
+      font-size: 1.1rem;
       box-shadow: 0 0 20px var(--emerald-glow);
     }
     .video-info {
@@ -286,17 +341,17 @@
       justify-content: space-between;
     }
     .video-tag {
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--emerald);
       letter-spacing: 0.5px;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
     .video-title {
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      line-height: 1.4;
+      line-height: 1.45;
       margin-bottom: 1rem;
     }
     .video-link {
@@ -307,61 +362,66 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      transition: color 0.2s;
     }
     .video-link:hover { color: var(--emerald); }
 
-    /* Vault / Affiliate Matrix */
+    /* Curated Vault */
     .vault-section {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 3.5rem 2.5rem;
-      margin-bottom: 6rem;
+      border-radius: 16px;
+      padding: 2.5rem 1.25rem;
+      margin-bottom: 5rem;
+    }
+    @media (min-width: 768px) {
+      .vault-section { padding: 3.5rem 2.5rem; }
     }
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
-      margin-top: 2.5rem;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    @media (min-width: 640px) {
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .tools-grid { grid-template-columns: repeat(4, 1fr); }
     }
     .tool-card {
       background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.5rem;
-      transition: all 0.2s;
+      padding: 1.25rem;
       text-decoration: none;
       color: inherit;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .tool-card:hover {
       border-color: var(--emerald);
       transform: translateY(-2px);
     }
-    .tool-icon {
-      font-size: 1.75rem;
-      margin-bottom: 0.75rem;
-    }
-    .tool-name {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-    }
+    .tool-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+    .tool-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; }
     .tool-desc {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
       line-height: 1.5;
       margin-bottom: 1rem;
     }
     .tool-badge {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       padding: 0.2rem 0.5rem;
       border-radius: 4px;
-      background: rgba(16, 185, 129, 0.12);
+      background: rgba(16, 185, 129, 0.1);
       color: var(--emerald);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      align-self: flex-start;
     }
 
     /* About Section */
@@ -369,48 +429,56 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 3rem 2.5rem;
-      margin-bottom: 6rem;
+      padding: 2.25rem 1.25rem;
+      margin-bottom: 5rem;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
+      grid-template-columns: 1fr;
+      gap: 2rem;
     }
-    @media (max-width: 768px) {
-      .about-card { grid-template-columns: 1fr; }
+    @media (min-width: 768px) {
+      .about-card {
+        grid-template-columns: 1fr 1fr;
+        padding: 3rem 2.5rem;
+        gap: 3rem;
+        align-items: center;
+      }
     }
     .about-text h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      margin-bottom: 0.85rem;
+      line-height: 1.3;
     }
     .about-text p {
       color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 1.25rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
     }
     .about-pillars {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.85rem;
     }
     .pillar-item {
       background: var(--surface-elevated);
       border: 1px solid var(--border);
-      padding: 1rem 1.25rem;
+      padding: 1rem;
       border-radius: 10px;
     }
     .pillar-title {
       font-weight: 700;
       color: #fff;
+      font-size: 0.95rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.4rem;
     }
     .pillar-desc {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      margin-top: 0.25rem;
+      margin-top: 0.2rem;
+      line-height: 1.5;
     }
 
     /* Contact Form */
@@ -418,27 +486,32 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 3rem 2rem;
-      max-width: 650px;
-      margin: 0 auto 6rem;
-      text-align: center;
+      padding: 2.25rem 1.25rem;
+      max-width: 600px;
+      margin: 0 auto 5rem;
+    }
+    @media (min-width: 768px) {
+      .contact-card { padding: 3rem 2.5rem; }
     }
     .contact-card h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      margin-bottom: 0.4rem;
+      text-align: center;
     }
     .contact-card p {
       color: var(--text-secondary);
-      margin-bottom: 2rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.75rem;
+      text-align: center;
     }
     .form-group {
       text-align: left;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
     .form-group label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-secondary);
       margin-bottom: 0.35rem;
@@ -448,34 +521,34 @@
       background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.85rem 1rem;
+      padding: 0.75rem 0.9rem;
       color: #fff;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       outline: none;
       transition: border-color 0.2s;
     }
     .form-input:focus { border-color: var(--emerald); }
-    textarea.form-input { resize: vertical; min-height: 100px; }
+    textarea.form-input { resize: vertical; min-height: 90px; }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 3rem 0;
+      padding: 2.5rem 0;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       text-align: center;
     }
     .footer-links {
       display: flex;
       justify-content: center;
-      gap: 2rem;
+      gap: 1.5rem;
       margin-bottom: 1rem;
+      flex-wrap: wrap;
     }
     .footer-links a {
       color: var(--text-secondary);
       text-decoration: none;
-      transition: color 0.2s;
     }
     .footer-links a:hover { color: #fff; }
   </style>
@@ -489,11 +562,14 @@
         <span class="logo-badge">SC</span>
         <span>SOVEREIGN CAPITAL</span>
       </a>
+      <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Toggle navigation">
+        ☰
+      </button>
       <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#showcase">Content</a>
-        <a href="#vault">Curated Vault</a>
-        <a href="#contact" class="btn-nav">Partner With Us</a>
+        <a href="#about" onclick="document.querySelector('.nav-links').classList.remove('active')">About</a>
+        <a href="#showcase" onclick="document.querySelector('.nav-links').classList.remove('active')">Content</a>
+        <a href="#vault" onclick="document.querySelector('.nav-links').classList.remove('active')">Curated Vault</a>
+        <a href="#contact" class="btn-nav" onclick="document.querySelector('.nav-links').classList.remove('active')">Partner With Us</a>
       </div>
     </div>
   </nav>
@@ -503,18 +579,20 @@
     <div class="container">
       <div class="badge-pill">
         <span class="pulse-dot"></span>
-        <span>Autonomous Intelligence & Media Network</span>
+        <span>Autonomous Intelligence & Media</span>
       </div>
       <h1>The Operating System for <span>Asymmetric Wealth</span></h1>
       <p>
-        An elite private media house and intelligence network. We decode the exact mental models, business frameworks, and ruthless discipline of the world’s top 1% builders and titans.
+        An elite private media house and intelligence network. We decode the exact mental models, business frameworks, and ruthless discipline of the top 1% builders and titans.
       </p>
       <div class="hero-cta">
         <a href="https://www.youtube.com/@sovereign_capitall" target="_blank" class="btn-primary">
-          Watch on YouTube
+          <span>📺</span>
+          <span>Watch on YouTube</span>
         </a>
-        <a href="https://t.me/atlasai_agentt_bot" target="_blank" class="btn-secondary">
-          Join VIP Intelligence Telegram
+        <a href="#vault" class="btn-secondary">
+          <span>🏛️</span>
+          <span>Explore Curated Vault</span>
         </a>
       </div>
 
@@ -526,11 +604,11 @@
         </div>
         <div>
           <div class="stat-val">100%</div>
-          <div class="stat-lbl">High-Signal & Fluff-Free</div>
+          <div class="stat-lbl">Fluff-Free Signal</div>
         </div>
         <div>
           <div class="stat-val">Top 1%</div>
-          <div class="stat-lbl">Founder & Investor Insights</div>
+          <div class="stat-lbl">Titan Case Studies</div>
         </div>
         <div>
           <div class="stat-val">24/7</div>
@@ -544,7 +622,7 @@
   <section id="showcase" class="container">
     <div class="section-head">
       <h2>Recent Executive Briefs</h2>
-      <p>High-retention breakdowns of high-stakes negotiations, deal structures, and wealth psychology.</p>
+      <p>High-retention breakdowns of deal structures, pricing psychology, and leverage.</p>
     </div>
 
     <div class="showcase-grid">
@@ -559,7 +637,7 @@
             <div class="video-title">Warren Buffett’s Brutal Career Truth: Why Effort Without Leverage Keeps You Broke</div>
           </div>
           <a href="https://www.youtube.com/@sovereign_capitall" target="_blank" class="video-link">
-            Watch Short →
+            Watch on YouTube →
           </a>
         </div>
       </div>
@@ -575,7 +653,7 @@
             <div class="video-title">Why Easy Goals Are A Trap: How Elite Operators Set Asymmetric Targets</div>
           </div>
           <a href="https://www.youtube.com/@sovereign_capitall" target="_blank" class="video-link">
-            Watch Short →
+            Watch on YouTube →
           </a>
         </div>
       </div>
@@ -591,7 +669,7 @@
             <div class="video-title">Why Unsexy Monopolies Make Millions: The Main Street Cash Flow Blueprint</div>
           </div>
           <a href="https://www.youtube.com/@sovereign_capitall" target="_blank" class="video-link">
-            Watch Short →
+            Watch on YouTube →
           </a>
         </div>
       </div>
@@ -610,7 +688,7 @@
         <a href="https://skool.com" target="_blank" class="tool-card">
           <div class="tool-icon">🏛️</div>
           <div class="tool-name">Skool Communities</div>
-          <div class="tool-desc">The high-retention infrastructure used by titans to monetize recurring digital communities.</div>
+          <div class="tool-desc">The high-retention infrastructure used by titans to monetize recurring digital masterminds.</div>
           <span class="tool-badge">Essential Foundation</span>
         </a>
 
@@ -624,7 +702,7 @@
         <a href="https://make.com" target="_blank" class="tool-card">
           <div class="tool-icon">🤖</div>
           <div class="tool-name">Make.com Automation</div>
-          <div class="tool-desc">Zero-code workflow orchestration replacing expensive agency retainers with autonomous AI pipelines.</div>
+          <div class="tool-desc">Zero-code workflow orchestration replacing expensive retainers with autonomous pipelines.</div>
           <span class="tool-badge">Scale & Leverage</span>
         </a>
 
@@ -676,7 +754,7 @@
       <form onsubmit="event.preventDefault(); alert('Inquiry received. The Sovereign Capital editorial team will review and respond within 24 hours.');">
         <div class="form-group">
           <label>Full Name / Company</label>
-          <input type="text" class="form-input" placeholder="e.g. Atlas Ventures" required>
+          <input type="text" class="form-input" placeholder="e.g. Apex Ventures" required>
         </div>
         <div class="form-group">
           <label>Work Email</label>
@@ -710,7 +788,6 @@
         <a href="#showcase">Content</a>
         <a href="#vault">Curated Vault</a>
         <a href="https://www.youtube.com/@sovereign_capitall" target="_blank">YouTube</a>
-        <a href="https://t.me/atlasai_agentt_bot" target="_blank">Telegram</a>
       </div>
       <p>© 2026 Sovereign Capital Media. All rights reserved. Registered private digital publication.</p>
     </div>
